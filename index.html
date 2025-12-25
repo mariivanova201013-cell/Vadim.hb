@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>С днём рождения, Вадим</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f4d7c9; /* цвет бедра испуганной нимфы */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 45px;
+      border-radius: 22px;
+      max-width: 720px;
+      z-index: 2;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: 46px;
+      margin-bottom: 25px;
+      color: #0a1f44; /* navy blue */
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #0a1f44; /* navy blue */
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 14px 32px;
+      font-size: 18px;
+      background: #0a1f44; /* navy blue */
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #06142f;
+      transform: scale(1.05);
+    }
+
+    /* ШАРИКИ */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 55px;
+      height: 75px;
+      background: #0a1f44; /* navy blue */
+      border-radius: 50%;
+      animation: fly 10s linear infinite;
+      opacity: 0.7;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 40px;
+      background: #0a1f44;
+      top: 75px;
+      left: 50%;
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-120vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>С днём рождения, Вадим</h1>
+
+    <p>
+      Хоть мы и знакомы уже немалое время,
+      иногда кажется, будто я знаю тебя всю свою жизнь.
+      Поэтому и поздравление это — не на один день,
+      а на много лет вперёд.
+    </p>
+
+    <p>
+      Ты очень хороший человек.
+      Надёжный, настоящий и редкий.
+      Пусть рядом всегда будут нужные люди,
+      пусть всё задуманное получается,
+      а внутри остаётся спокойствие и уверенность.
+    </p>
+
+    <p>
+      Желаю тебе всего самого хорошего.
+      По-настоящему.
+    </p>
+
+    <p><strong>С днём рождения.</strong></p>
+
+    <button class="btn" onclick="playMusic()">Нажми сюда</button>
+  </div>
+
+  <audio id="music">
+    <source src="birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function playMusic() {
+      document.getElementById('music').play();
+    }
+
+    function createBalloon() {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+
+      balloon.style.left = Math.random() * 100 + 'vw';
+      balloon.style.animationDuration = (8 + Math.random() * 5) + 's';
+
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 13000);
+    }
+
+    setInterval(createBalloon, 600);
+  </script>
+
+</body>
+</html>
